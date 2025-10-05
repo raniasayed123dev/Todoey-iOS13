@@ -8,13 +8,21 @@
 
 import UIKit
 
-class ViewController: UIViewController {
+class ViewController: UITableViewController{
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view.
-    }
-
+    let itemArray = ["Buy milk" , "Learn swift" ,"Go for a walk"]
+     override func viewDidLoad() {
+         super.viewDidLoad()
+    
+     }
+     override func numberOfSections(in tableView: UITableView) -> Int {
+         return itemArray.count
+     }
+     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+         let cell = tableView.dequeueReusableCell(withIdentifier: "ToDoItemCell", for: indexPath)
+         cell.textLabel?.text = itemArray[indexPath.row]
+         return cell
+     }
 
 }
 
